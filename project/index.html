@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>TripManager Cá nhân</title>
+  <!-- Thêm icon cơ bản -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <!-- Thêm thư viện Chart.js cho biểu đồ -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div id="clock"></div>
+  </div>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h2><i class="fa-solid fa-mountain-sun"></i> SkibidiToilet</h2>
+      <ul>
+        <li class="active" data-target="overview"><i class="fa-solid fa-border-all"></i> Tổng quan</li>
+        <li data-target="itinerary"><i class="fa-regular fa-calendar-days"></i> Lịch trình</li>
+        <li data-target="expenses"><i class="fa-solid fa-wallet"></i> Chi phí</li>
+      </ul>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+      <!-- Tổng quan -->
+      <div id="overview" class="section">
+        <div class="section-header">
+          <div>
+            <h1>Tổng quan chuyến đi</h1>
+            <p class="subtitle">Theo dõi các chỉ số quan trọng của chuyến đi</p>
+          </div>
+        </div>
+        
+        <div id="dashboardCards" class="dashboard-cards"></div>
+        
+        <div class="grid-layout">
+            <div class="box chart-box-bar">
+                <h3>Thống kê theo trạng thái</h3>
+                <canvas id="statusChart"></canvas>
+            </div>
+            <div class="box chart-box-pie">
+                <h3>Loại hoạt động</h3>
+                <canvas id="typeChart"></canvas>
+            </div>
+        </div>
+        
+        <div class="box ongoing-box">
+            <h3 class="ongoing-title"><span class="live-dot"></span> Đang diễn ra ngay lúc này</h3>
+            <div id="currentOngoing" class="ongoing-list"></div>
+        </div>
+      </div>
+
+      <!-- Lịch trình -->
+      <div id="itinerary" class="section" style="display:none;">
+        <div class="section-header">
+          <div>
+            <h1>Lịch trình chuyến đi</h1>
+            <p class="subtitle">Quản lý các sự kiện và thời gian hoạt động</p>
+          </div>
+          <button id="openModal" class="btn-primary"><i class="fa-solid fa-plus"></i> Thêm sự kiện</button>
+        </div>
+        <div id="eventList"></div>
+      </div>
+
+      <!-- Chi phí -->
+      <div id="expenses" class="section" style="display:none;">
+        <div class="section-header">
+          <div>
+            <h1>Chi phí</h1>
+            <p class="subtitle">Quản lý chi tiêu cá nhân trong chuyến đi</p>
+          </div>
+        </div>
+        <div class="dashboard-cards">
+            <div class="dash-card">
+                <div class="dash-icon" style="background:#e8f0fe; color:#1a73e8;"><i class="fa-solid fa-wallet"></i></div>
+                <div class="dash-info">
+                    <span class="dash-title">Tổng chi phí chuyến đi</span>
+                    <strong class="dash-value" id="expenseTotal">0 đ</strong>
+                </div>
+            </div>
+        </div>
+        <div class="box">
+            <h3>Chi tiết các khoản chi</h3>
+            <div id="expenseDetailList" class="expense-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tạo/Sửa Sự kiện -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span id="closeModal" class="close">&times;</span>
+      <h2 id="modalTitle">Thêm sự kiện mới</h2>
+      <form id="eventForm">
+        <div class="form-group">
+          <input type="text" id="title" class="full-width" placeholder="Tiêu đề *" required>
+        </div>
+        <div class="form-row">
+          <input type="datetime-local" id="startTime" required>
+          <input type="datetime-local" id="endTime" required>
+        </div>
+        <div class="form-row">
+          <input type="text" id="location" placeholder="Địa điểm">
+          <select id="type">
+            <option value="Ăn uống">Ăn uống</option>
+            <option value="Ngắm cảnh">Ngắm cảnh</option>
+            <option value="Bonding">Bonding</option>
+            <option value="Khác">Khác</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <textarea id="description" class="full-width" placeholder="Mô tả chi tiết..." rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <input type="number" id="cost" class="full-width" placeholder="Chi phí (VND)">
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn-primary full-width">Lưu sự kiện</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
